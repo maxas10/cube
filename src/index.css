@@ -1,0 +1,81 @@
+@import "../styles/globals.css";
+
+@layer base {
+  :root {
+    @apply font-sans;
+  }
+
+  body {
+    @apply min-w-[320px] min-h-screen relative m-0 bg-background text-foreground;
+  }
+}
+
+* {
+  @apply text-base;
+}
+
+/* cool Bun background animation 😎 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  /* background: url("./logo.svg"); */
+  background-size: 256px;
+  transform: rotate(-12deg) scale(1.35);
+  animation: slide 30s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes slide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 256px 224px;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+  }
+}
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    max-width: 34rem; /* 544px */
+  }
+
+  @media (width >= 48rem) {
+    max-width: 40.8rem; /* 653px */
+  }
+
+  @media (width >= 64rem) {
+    max-width: 54.4rem; /* 870px */
+  }
+
+  @media (width >= 80rem) {
+    max-width: 68rem; /* 1088px */
+  }
+
+  @media (width >= 96rem) {
+    max-width: 81.6rem; /* 1306px */
+  }
+}
