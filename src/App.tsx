@@ -1,71 +1,60 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { APITester } from "./APITester";
-
+import * as React from "react";
 import "./index.css";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationLabelLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
 
-import logo from "./logo.svg";
-import reactLogo from "./react.svg";
-import { Link } from "lucide-react";
-import { Label } from "./components/ui/label";
+import { Layout } from "@/components/layout";
+import { Button } from "@/components/ui/button";
+import { Link, Router, usePath } from "@/router";
+import { HomePage } from "@/pages/home";
+import { AboutPage } from "@/pages/about";
+import { SchedulePage } from "@/pages/schedule";
+import { ContactPage } from "@/pages/contact";
 
+const ROUTES: Record<string, { title: string; component: React.ComponentType }> = {
+  "/": { title: "DVHS Cubing Club", component: HomePage },
+  "/about": { title: "About · DVHS Cubing Club", component: AboutPage },
+  "/schedule": { title: "Meetings & Competitions · DVHS Cubing Club", component: SchedulePage },
+  "/contact": { title: "Contact · DVHS Cubing Club", component: ContactPage },
+};
+
+function NotFoundPage() {
+  return (
+    <div className="container mx-auto max-w-2xl py-32 text-center">
+      <h1 className="text-4xl font-semibold tracking-tight">Page not found</h1>
+      <p className="mt-4 text-muted-foreground">
+        That page doesn't exist — it may have been renamed. Try one of the links below.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Button asChild>
+          <Link to="/">Home</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link to="/schedule">Meetings & Competitions</Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function CurrentPage() {
+  const path = usePath();
+  const route = ROUTES[path];
+
+  React.useEffect(() => {
+    document.title = route?.title ?? "Page not found · DVHS Cubing Club";
+  }, [route]);
+
+  const Page = route?.component ?? NotFoundPage;
+  return <Page />;
+}
 
 export function App() {
   return (
-    <div className="p-8 text-center relative z-10 w-screen h-screen flex justify-start items-center flex-col">
-      <div className="container flex items-center justify-between text-center mx-auto mb-8">
-        <NavigationMenu className="container flex text-center flex-1">
-          <NavigationLabelLink href="/"><div className="flex flex-col gap-1 text-left">
-            <Label className="text-lg">Cubing at DVHS</Label>
-          </div> </NavigationLabelLink>
-        </NavigationMenu>
-        <NavigationMenu className="container flex text-center flex-1">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Competitions</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="w-96">
-                  <ListItem href="/docs" title="Introduction">
-                    Re-usable components built with Tailwind CSS.
-                  </ListItem>
-                  <ListItem href="/docs/installation" title="Installation">
-                    How to install dependencies and structure your app.
-                  </ListItem>
-                  <ListItem href="/docs/primitives/typography" title="Typography">
-                    Styles for headings, paragraphs, lists...etc
-                  </ListItem>
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
-      </div>
-      <APITester></APITester>
-    </div>);
+    <Router>
+      <Layout>
+        <CurrentPage />
+      </Layout>
+    </Router>
+  );
 }
 
 export default App;
-
-function ListItem({
-  title,
-  children,
-  href,
-  ...props
-}: React.ComponentPropsWithoutRef<"li"> & { href: string }) {
-  return (
-    <li {...props}>
-      <NavigationMenuLink><div className="flex flex-col gap-1 text-left">
-        <div className="leading-none font-medium">{title}</div>
-        <div className="line-clamp-2 text-muted-foreground text-base">{children}</div>
-      </div> </NavigationMenuLink>
-    </li>
-  )
-}

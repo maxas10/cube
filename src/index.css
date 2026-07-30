@@ -10,10 +10,6 @@
   }
 }
 
-* {
-  @apply text-base;
-}
-
 /* cool Bun background animation 😎 */
 body::before {
   content: "";
