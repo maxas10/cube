@@ -3,7 +3,7 @@ import type * as React from "react";
 import { Link, usePath } from "@/router";
 import { cn } from "@/lib/utils";
 import { DISCORD_INVITE } from "@/data/links";
-import logoIcon from "@/logo-icon.png";
+import logoIcon from "@/IMG_9337.png";
 
 const NAV = [
   { to: "/", label: "Home" },
