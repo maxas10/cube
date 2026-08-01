@@ -1,6 +1,6 @@
 # DVHS Cubing Club
 
-non-official dvhs cubing club website
+unofficial dvhs cubing club website
 
 ## Running it
 
