@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { PageHeader } from "@/components/layout";
 import { MEETING_INFO } from "@/data/schedule";
+import { DISCORD_INVITE } from "@/data/links";
 
 const TOPICS = [
   "Joining the club",
@@ -162,9 +163,7 @@ export function ContactPage() {
             <CardContent className="space-y-4 text-muted-foreground">
               <div>
                 <div className="font-medium text-foreground">Meetings</div>
-                <div>
-                  {MEETING_INFO.day} · {MEETING_INFO.time}
-                </div>
+                <div>{MEETING_INFO.when}</div>
                 <div>{MEETING_INFO.room}</div>
               </div>
               <div>
@@ -176,6 +175,17 @@ export function ContactPage() {
                 <div className="font-medium text-foreground">Email</div>
                 <a href="mailto:support@mseung.dev" className="underline underline-offset-4 hover:text-foreground">
                   support@mseung.dev
+                </a>
+              </div>
+              <div>
+                <div className="font-medium text-foreground">Discord</div>
+                <a
+                  href={DISCORD_INVITE}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  Join the club server
                 </a>
               </div>
             </CardContent>

@@ -67,24 +67,6 @@ export function AboutPage() {
         <ImagePlaceholder className="aspect-[21/9]" label="Club banner photo" />
       </section>
 
-      <section className="container mx-auto max-w-3xl pb-16">
-        <h2 className="text-2xl font-semibold tracking-tight">Our mission</h2>
-        <div className="mt-4 space-y-4 text-pretty text-muted-foreground">
-          <p>
-            Speedcubing looks like a party trick from the outside. It's really a puzzle about pattern recognition,
-            muscle memory, and being willing to be slow at something in public until you aren't. We started the club to
-            give that a home at DVHS — a room where nobody thinks it's strange to spend an hour drilling the same
-            algorithm three hundred times.
-          </p>
-          <p>
-            The club is deliberately unintimidating. There's no tryout, no skill floor, and no expectation that you
-            attend every week. If you want to learn your first solve, someone will sit down and teach you. If you're
-            chasing a sub-10 average, there are people here who can tell you exactly which of your F2L pairs is costing
-            you a second.
-          </p>
-        </div>
-      </section>
-
       <Separator className="container mx-auto max-w-3xl" />
 
       <section className="container mx-auto max-w-3xl pt-16 pb-16">
@@ -108,20 +90,20 @@ export function AboutPage() {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p className="text-foreground">
-              {MEETING_INFO.day} · {MEETING_INFO.time} · {MEETING_INFO.room}
+              {MEETING_INFO.when} · {MEETING_INFO.room}
             </p>
             <ul className="space-y-3">
               <li>
-                <span className="font-medium text-foreground">First 10 minutes</span> — announcements, upcoming
+                <span className="font-medium text-foreground">Start of lunch</span> — announcements, upcoming
                 competition news, and anyone's new personal bests.
               </li>
               <li>
-                <span className="font-medium text-foreground">Next 30 minutes</span> — either a taught lesson or open
-                solving, depending on the week. Beginners always have a table with an officer at it.
+                <span className="font-medium text-foreground">The middle stretch</span> — either a taught lesson or
+                open solving, depending on the week. Beginners always have a table with an officer at it.
               </li>
               <li>
-                <span className="font-medium text-foreground">Last 30 minutes</span> — timed solving, races, and
-                whatever informal competition breaks out. On mock-comp weeks this runs long.
+                <span className="font-medium text-foreground">Until the bell</span> — timed solving, races, and
+                whatever informal competition breaks out.
               </li>
             </ul>
             <p>{MEETING_INFO.note}</p>

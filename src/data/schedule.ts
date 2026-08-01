@@ -25,9 +25,8 @@ export type Competition = {
 };
 
 export const MEETING_INFO = {
-  day: "Every Thursday",
-  time: "3:15 – 4:30 PM",
-  room: "Room 2408",
+  when: "Every Thursday lunch",
+  room: "Room 2201",
   note: "Drop in whenever — no need to come every week, and no cube of your own required.",
 };
 
@@ -35,47 +34,47 @@ export const MEETINGS: Meeting[] = [
   {
     date: "2026-08-20",
     title: "First Meeting of the Year",
-    room: "Room 2408",
-    time: "3:15 – 4:30 PM",
+    room: "Room 2201",
+    time: "Lunch",
     description:
       "Intro to the club, officer introductions, and free solving. Loaner cubes available if you don't have one yet.",
   },
   {
     date: "2026-08-27",
     title: "Beginner's Method Workshop",
-    room: "Room 2408",
-    time: "3:15 – 4:30 PM",
+    room: "Room 2201",
+    time: "Lunch",
     description:
       "Learn to solve the 3x3 from scratch, layer by layer. Officers walk through it step by step with anyone who's new.",
   },
   {
     date: "2026-09-03",
     title: "Intro to F2L",
-    room: "Room 2408",
-    time: "3:15 – 4:30 PM",
+    room: "Room 2201",
+    time: "Lunch",
     description:
       "The first big speed jump past the beginner's method — pairing corners and edges intuitively instead of algorithmically.",
   },
   {
     date: "2026-09-10",
     title: "Club Mock Competition #1",
-    room: "Room 2408",
-    time: "3:15 – 4:45 PM",
+    room: "Room 2201",
+    time: "Lunch",
     description:
       "Full WCA-style 3x3 round with real scramblers, timers, and judges. The best way to practice before an official comp.",
   },
   {
     date: "2026-09-17",
     title: "Big Cubes Day",
-    room: "Room 2408",
-    time: "3:15 – 4:30 PM",
+    room: "Room 2201",
+    time: "Lunch",
     description: "4x4 and 5x5 — reduction method, parity algorithms, and how to keep your turning smooth on bigger puzzles.",
   },
   {
     date: "2026-09-24",
     title: "Officer Elections & Team Relay",
-    room: "Room 2408",
-    time: "3:15 – 4:30 PM",
+    room: "Room 2201",
+    time: "Lunch",
     description: "Vote on next semester's officers, then split into teams for a 2x2-through-5x5 relay race.",
   },
 ];

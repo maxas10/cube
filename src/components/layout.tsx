@@ -2,6 +2,8 @@ import type * as React from "react";
 
 import { Link, usePath } from "@/router";
 import { cn } from "@/lib/utils";
+import { DISCORD_INVITE } from "@/data/links";
+import logoIcon from "@/logo-icon.png";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -18,7 +20,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur">
         <nav className="container mx-auto flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="text-lg font-semibold tracking-tight whitespace-nowrap">
+          <Link to="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight whitespace-nowrap">
+            <img src={logoIcon} alt="" aria-hidden="true" className="h-8 w-8 shrink-0 object-contain" />
             Cubing at DVHS
           </Link>
           <ul className="flex items-center gap-1">
@@ -62,6 +65,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <a
+              href={DISCORD_INVITE}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              Discord
+            </a>
             <a href="mailto:support@mseung.dev" className="hover:text-foreground hover:underline">
               support@mseung.dev
             </a>

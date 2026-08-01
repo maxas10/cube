@@ -46,7 +46,7 @@ export function HomePage() {
             </Button>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            {MEETING_INFO.day} · {MEETING_INFO.time} · {MEETING_INFO.room}
+            {MEETING_INFO.when} · {MEETING_INFO.room}
           </p>
         </div>
         <ImagePlaceholder className="aspect-[4/3]" label="Club photo" />

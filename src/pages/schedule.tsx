@@ -41,31 +41,23 @@ function DateBlock({ date, endDate, sub }: { date: string; endDate?: string; sub
 export function SchedulePage() {
   return (
     <>
-      <PageHeader eyebrow="Schedule" title="Meetings & upcoming competitions">
-        Everything on this page is kept current by the officer team. Meetings are drop-in — show up to any of them.
-        Competition dates come from the WCA calendar and can shift, so always confirm on the official listing before
-        you register.
-      </PageHeader>
+      <PageHeader eyebrow="Schedule" title="Meetings & upcoming competitions" />
 
       <section className="container mx-auto pb-16">
         <Card>
           <CardHeader>
             <CardTitle className="text-xl">When we meet</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-6 sm:grid-cols-3">
+          <CardContent className="grid gap-6 sm:grid-cols-2">
             <div>
-              <div className="text-sm text-muted-foreground">Day</div>
-              <div className="mt-1 text-lg font-medium">{MEETING_INFO.day}</div>
-            </div>
-            <div>
-              <div className="text-sm text-muted-foreground">Time</div>
-              <div className="mt-1 text-lg font-medium">{MEETING_INFO.time}</div>
+              <div className="text-sm text-muted-foreground">When</div>
+              <div className="mt-1 text-lg font-medium">{MEETING_INFO.when}</div>
             </div>
             <div>
               <div className="text-sm text-muted-foreground">Where</div>
               <div className="mt-1 text-lg font-medium">{MEETING_INFO.room}</div>
             </div>
-            <p className="text-muted-foreground sm:col-span-3">{MEETING_INFO.note}</p>
+            <p className="text-muted-foreground sm:col-span-2">{MEETING_INFO.note}</p>
           </CardContent>
         </Card>
       </section>
